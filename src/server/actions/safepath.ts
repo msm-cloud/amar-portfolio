@@ -38,6 +38,7 @@ export async function submitDeletionRequest(
   }
 
   const account = String(formData.get('account') ?? '').trim();
+  const replyContact = String(formData.get('reply_contact') ?? '').trim();
   const note = String(formData.get('note') ?? '').trim();
 
   const isEmail = EMAIL_REGEX.test(account);
@@ -46,6 +47,14 @@ export async function submitDeletionRequest(
       status: 'error',
       message:
         'Please enter the email address or phone number registered with your SafePath account.',
+    };
+  }
+  const replyIsEmail = EMAIL_REGEX.test(replyContact);
+  if (replyContact && !replyIsEmail && !PHONE_REGEX.test(replyContact)) {
+    return {
+      status: 'error',
+      message:
+        'Please enter a valid email address or WhatsApp number for our reply, or leave it empty.',
     };
   }
   if (note.length > NOTE_MAX_LENGTH) {
@@ -63,7 +72,12 @@ export async function submitDeletionRequest(
     };
   }
 
-  const message = note || '(no note)';
+  // contact_messages has no dedicated column for the reply contact, so it
+  // is saved in the message body alongside the note.
+  const message = [
+    `Reply to: ${replyContact || '(not given - confirm via the registered account details)'}`,
+    `Note:\n${note || '(no note)'}`,
+  ].join('\n\n');
   const supabase = await createClient();
   const { error: insertError } = await supabase
     .from('contact_messages')
@@ -85,9 +99,9 @@ export async function submitDeletionRequest(
 
   await notifyOwner(
     {
-      replyTo: isEmail ? account : undefined,
+      replyTo: replyIsEmail ? replyContact : isEmail ? account : undefined,
       subject: REQUEST_SUBJECT,
-      text: `Registered ${isEmail ? 'email' : 'phone'}: ${account}\n\nNote:\n${message}`,
+      text: `Registered ${isEmail ? 'email' : 'phone'}: ${account}\n\n${message}`,
     },
     'safepath-deletion'
   );

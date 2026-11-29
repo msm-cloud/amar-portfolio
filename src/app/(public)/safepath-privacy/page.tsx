@@ -59,12 +59,14 @@ export default function SafePathPrivacyPage() {
           </ul>
           <p>
             <strong>Location information:</strong> collected when you trigger an
-            SOS, during a Journey, while Live Location Sharing or Location
-            History is turned on, and when you use the &quot;Nearest Police
-            Station&quot; or &quot;Nearest Hospital&quot; feature. Live Location
-            Sharing and Location History run in the background, including when
-            the app is closed or not in use, but only after you turn them on.
-            See Section 5 for full detail.
+            SOS, during a Journey, and while Live Location Sharing or Location
+            History is turned on. Live Location Sharing and Location History run
+            in the background, including when the app is closed or not in use,
+            but only after you turn them on. If you use the &quot;Nearest Police
+            Station&quot; or &quot;Nearest Hospital&quot; feature, your
+            device&apos;s live location is sent directly to Google Maps on your
+            device and is not stored by us (see Section 4). See Section 5 for
+            full detail.
           </p>
           <p>
             <strong>Guardian linking and invites:</strong> the invite codes you
@@ -134,7 +136,10 @@ export default function SafePathPrivacyPage() {
               To let a Guardian share their own location with their linked
               family through &quot;Share My Location&quot;
             </li>
-            <li>To find the nearest police station or hospital to you</li>
+            <li>
+              To open Google Maps on your device with a search for the nearest
+              police station or hospital (this lookup is not stored by us)
+            </li>
             <li>
               To open your phone&apos;s SMS app with a pre-written message to
               your Emergency Contacts when you trigger an offline SOS
@@ -218,9 +223,11 @@ export default function SafePathPrivacyPage() {
             <li>
               <strong>Google Maps</strong> — when you tap &quot;View Last Known
               Location,&quot; &quot;Nearest Police Station,&quot; or
-              &quot;Nearest Hospital,&quot; your device opens Google Maps with a
-              search or coordinates. Google&apos;s own privacy policy applies to
-              that interaction.
+              &quot;Nearest Hospital,&quot; your device opens Google Maps
+              directly with a search or coordinates. We do not send this data to
+              Google ourselves — your device does, the same as if you opened
+              Google Maps and searched yourself. Google&apos;s own privacy
+              policy applies to that interaction.
             </li>
             <li>
               <strong>Expo</strong> — the technology platform SafePath&apos;s
@@ -239,17 +246,22 @@ export default function SafePathPrivacyPage() {
             alerts will still work, just without a location attached.
           </p>
 
-          <h3>5a. SOS, Journey and &quot;Nearest&quot; location</h3>
+          <h3>5a. SOS and Journey location</h3>
           <ul>
             <li>
               Your location is captured when you trigger an SOS (including a
-              periodic location trail while the SOS is active), while you are on
-              an active Journey, and when you tap a &quot;Nearest Police
-              Station&quot; or &quot;Nearest Hospital&quot; button.
+              periodic location trail while the SOS is active) and while you are
+              on an active Journey.
             </li>
             <li>
               SOS and Journey locations are visible to your linked Guardian(s)
               as part of your alert history.
+            </li>
+            <li>
+              When you tap a &quot;Nearest Police Station&quot; or &quot;Nearest
+              Hospital&quot; button, the App only opens Google Maps on your
+              device. SafePath does not store that lookup or the location used
+              for it.
             </li>
           </ul>
 

@@ -64,6 +64,17 @@ export function DeletionRequestForm() {
             required
             maxLength={254}
           />
+          <Input
+            label="Email or WhatsApp number for our reply (optional)"
+            name="reply_contact"
+            type="text"
+            autoComplete="off"
+            maxLength={254}
+          />
+          <p className="-mt-2 text-xs text-muted-foreground">
+            If no contact is given, we confirm by calling or texting the
+            registered phone number.
+          </p>
           <Textarea
             label="Note (optional)"
             name="note"
