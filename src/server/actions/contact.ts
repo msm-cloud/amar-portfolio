@@ -1,8 +1,8 @@
 'use server';
 
-import { headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
-import { Resend } from 'resend';
+import { notifyOwner } from '@/lib/owner-notification';
+import { createIpRateLimiter } from '@/lib/rate-limit';
 import { createClient } from '@/lib/supabase/server';
 
 export interface ContactFormState {
@@ -21,47 +21,10 @@ const SUBJECT_MAX_LENGTH = 200;
 const MESSAGE_MIN_LENGTH = 10;
 const MESSAGE_MAX_LENGTH = 5000;
 
-// Where notification emails go. Sent from Resend's shared
-// onboarding@resend.dev address for now — swap to a verified custom
-// domain sender later (Resend requires a verified domain to send from
-// anything else). This notification email itself stays English-only
-// regardless of the visitor's language toggle - it's read by the site
-// owner, not the visitor.
-const NOTIFICATION_RECIPIENT = 'mmshahidullah103@gmail.com';
-const NOTIFICATION_SENDER = 'Amar Portfolio <onboarding@resend.dev>';
-
-// --- Rate limiting -----------------------------------------------------
-// Basic in-memory per-IP limiter: no extra service, "good enough" per the
-// brief. Known limitations, both fine for a single-instance deployment:
-//   - Resets on server restart (the Map is just in process memory).
-//   - Doesn't share state across multiple server instances/regions.
-// Upgrade to something like Upstash Redis if this ever needs to be
-// bulletproof (e.g. multi-instance serverless).
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX_REQUESTS = 3;
-const submissionTimestamps = new Map<string, number[]>();
-
-async function isRateLimited(): Promise<boolean> {
-  const headersList = await headers();
-  const identifier =
-    headersList.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-    headersList.get('x-real-ip') ||
-    'unknown';
-
-  const now = Date.now();
-  const recent = (submissionTimestamps.get(identifier) ?? []).filter(
-    (timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS
-  );
-
-  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
-    submissionTimestamps.set(identifier, recent);
-    return true;
-  }
-
-  recent.push(now);
-  submissionTimestamps.set(identifier, recent);
-  return false;
-}
+const isRateLimited = createIpRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 3,
+});
 
 /**
  * Contact form submission. Designed for React's useActionState:
@@ -125,28 +88,14 @@ export async function submitContactForm(
   // Best-effort email notification. The message is already safely in the
   // database at this point, so a Resend failure must NOT surface as an
   // error to the visitor — just log it server-side to notice later.
-  const resendApiKey = process.env.RESEND_API_KEY;
-  if (!resendApiKey) {
-    console.error(
-      '[contact] RESEND_API_KEY is not set - skipping email notification. The message was still saved to the database.'
-    );
-  } else {
-    try {
-      const resend = new Resend(resendApiKey);
-      const { error: emailError } = await resend.emails.send({
-        from: NOTIFICATION_SENDER,
-        to: NOTIFICATION_RECIPIENT,
-        replyTo: email,
-        subject: `New contact form message${subject ? `: ${subject}` : ''}`,
-        text: `From: ${name} <${email}>\nSubject: ${subject || '(none)'}\n\n${message}`,
-      });
-      if (emailError) {
-        console.error('[contact] Resend email failed:', emailError);
-      }
-    } catch (err) {
-      console.error('[contact] Resend email threw an exception:', err);
-    }
-  }
+  await notifyOwner(
+    {
+      replyTo: email,
+      subject: `New contact form message${subject ? `: ${subject}` : ''}`,
+      text: `From: ${name} <${email}>\nSubject: ${subject || '(none)'}\n\n${message}`,
+    },
+    'contact'
+  );
 
   return { status: 'success', messageKey: 'contact.success' };
 }
