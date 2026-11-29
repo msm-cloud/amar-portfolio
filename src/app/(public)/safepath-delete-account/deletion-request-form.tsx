@@ -72,8 +72,8 @@ export function DeletionRequestForm() {
             maxLength={254}
           />
           <p className="-mt-2 text-xs text-muted-foreground">
-            If no contact is given, we confirm by calling or texting the
-            registered phone number.
+            If no reply contact is given, we&apos;ll reply to your registered
+            email, or call or text your registered phone number.
           </p>
           <Textarea
             label="Note (optional)"
