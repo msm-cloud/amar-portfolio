@@ -60,3 +60,15 @@ export const socialLinks: SocialLink[] = [
   { label: 'WhatsApp', href: 'https://wa.me/8801730785805', external: true },
   { label: 'Email', href: 'mailto:mmshahidullah103@gmail.com' },
 ];
+
+// SafePath mobile app legal pages (privacy policy, account deletion),
+// hosted on this site so the Play Console has stable public URLs.
+export const safepathConfig = {
+  appName: 'SafePath by MSM Cloud',
+  developerName: 'M. M. Shahidullah',
+  supportEmail: 'mmshahidullah103@gmail.com',
+  privacyPath: '/safepath-privacy',
+  deleteAccountPath: '/safepath-delete-account',
+  deletionRequestSubject: 'SafePath account deletion request',
+  deletionProcessingDays: 7,
+};

@@ -8,8 +8,14 @@ import {
   Share2,
   type LucideIcon,
 } from 'lucide-react';
+import Link from 'next/link';
 import { SectionNavLink } from '@/components/ui/SectionNavLink';
-import { navItems, siteConfig, socialLinks } from '@/config/site';
+import {
+  navItems,
+  safepathConfig,
+  siteConfig,
+  socialLinks,
+} from '@/config/site';
 import { useTranslation } from '@/lib/use-translation';
 
 // lucide-react has no brand-logo icons (confirmed against the installed
@@ -83,9 +89,25 @@ export function Footer() {
           </nav>
         </div>
 
-        <p className="text-sm text-muted-foreground">
-          © {year} {siteConfig.name}. {t('footer.rightsReserved')}
-        </p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted-foreground">
+            © {year} {siteConfig.name}. {t('footer.rightsReserved')}
+          </p>
+          <nav aria-label="SafePath" className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link
+              href={safepathConfig.privacyPath}
+              className="text-xs text-muted-foreground transition-colors duration-200 hover:text-primary"
+            >
+              {t('footer.safepathPrivacy')}
+            </Link>
+            <Link
+              href={safepathConfig.deleteAccountPath}
+              className="text-xs text-muted-foreground transition-colors duration-200 hover:text-primary"
+            >
+              {t('footer.safepathDeleteAccount')}
+            </Link>
+          </nav>
+        </div>
       </div>
     </footer>
   );
