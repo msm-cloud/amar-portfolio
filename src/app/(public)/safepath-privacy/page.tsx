@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SectionContainer } from '@/components/ui/SectionContainer';
-import { safepathConfig } from '@/config/site';
-import { DeletedDataList } from './deleted-data-list';
+import { safepathConfig, safepathDeletionMailto } from '@/config/site';
+import { DeletedDataList, KeptDataList } from './account-deletion-data';
 
 // Static legal page for the SafePath mobile app (a separate product from
 // this portfolio) - hosted here so it has a stable public URL to hand to
@@ -23,7 +23,7 @@ export default function SafePathPrivacyPage() {
         <div className="prose prose-neutral dark:prose-invert max-w-none">
           <h1>SafePath Privacy Policy</h1>
           <p className="text-sm text-muted-foreground">
-            <strong>Last updated:</strong> November 29, 2026
+            <strong>Last updated:</strong> December 1, 2026
           </p>
           <p>
             SafePath (&quot;the App,&quot; &quot;we,&quot; &quot;us&quot;),
@@ -360,6 +360,15 @@ export default function SafePathPrivacyPage() {
               automatically deleted once that period elapses.
             </li>
             <li>Login rate-limit records are kept for 24 hours.</li>
+            <li>
+              You can delete your account yourself in the app at any time
+              (Settings → Delete account). Your data is deleted immediately —
+              see Section 8 and our{' '}
+              <Link href={safepathConfig.deleteAccountPath}>
+                account deletion page
+              </Link>
+              .
+            </li>
           </ul>
 
           <h2>8. Account Deletion and Your Rights</h2>
@@ -370,20 +379,24 @@ export default function SafePathPrivacyPage() {
               immediate and permanent.
             </li>
             <li>
-              <strong>Without the app:</strong> on our{' '}
-              <Link href={safepathConfig.deleteAccountPath}>
-                account deletion page
-              </Link>
-              .
+              <strong>Without the app:</strong> email{' '}
+              <a href={safepathDeletionMailto}>{safepathConfig.supportEmail}</a>{' '}
+              from the email address registered to your account, with the
+              subject &quot;{safepathConfig.deletionEmailSubject}&quot;. We
+              verify the request and delete your account within{' '}
+              {safepathConfig.deletionProcessingDays} days.
             </li>
           </ul>
-          <p>Deleting your account removes it and all associated data:</p>
-          <DeletedDataList />
           <p>
-            Residual copies in encrypted database backups are overwritten
-            through the normal backup cycle. Login rate-limit records expire
-            within 24 hours.
+            Full instructions are on our{' '}
+            <Link href={safepathConfig.deleteAccountPath}>
+              account deletion page
+            </Link>
+            . Deleting your account removes:
           </p>
+          <DeletedDataList />
+          <p>What is kept:</p>
+          <KeptDataList />
           <p>
             You may also request correction of inaccurate information, or a copy
             of the data we hold about you, at any time by contacting us (Section

@@ -64,11 +64,15 @@ export const socialLinks: SocialLink[] = [
 // SafePath mobile app legal pages (privacy policy, account deletion),
 // hosted on this site so the Play Console has stable public URLs.
 export const safepathConfig = {
-  appName: 'SafePath by MSM Cloud',
-  developerName: 'M. M. Shahidullah',
+  appName: 'SafePath by Eng. Munshi (MSM Cloud)',
+  // Must match the developer name on the Google Play listing.
+  developerName: 'Eng. Munshi',
   supportEmail: 'mmshahidullah103@gmail.com',
   privacyPath: '/safepath-privacy',
   deleteAccountPath: '/safepath-delete-account',
-  deletionRequestSubject: 'SafePath account deletion request',
-  deletionProcessingDays: 7,
+  deletionEmailSubject: 'SafePath account deletion',
+  deletionProcessingDays: 30,
+  backupRetentionDays: 30,
 };
+
+export const safepathDeletionMailto = `mailto:${safepathConfig.supportEmail}?subject=${encodeURIComponent(safepathConfig.deletionEmailSubject)}`;
