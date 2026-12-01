@@ -92,7 +92,9 @@
   },
   "footer": {
     "quickLinks": "Quick Links",
-    "rightsReserved": "All rights reserved."
+    "rightsReserved": "All rights reserved.",
+    "safepathPrivacy": "SafePath Privacy Policy",
+    "safepathDeleteAccount": "Delete SafePath account"
   },
   "notFound": {
     "title": "Page not found",

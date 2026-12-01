@@ -92,7 +92,9 @@
   },
   "footer": {
     "quickLinks": "গুরুত্বপূর্ণ লিংক",
-    "rightsReserved": "সর্বস্বত্ব সংরক্ষিত।"
+    "rightsReserved": "সর্বস্বত্ব সংরক্ষিত।",
+    "safepathPrivacy": "SafePath গোপনীয়তা নীতি",
+    "safepathDeleteAccount": "SafePath অ্যাকাউন্ট মুছুন"
   },
   "notFound": {
     "title": "পৃষ্ঠা খুঁজে পাওয়া যায়নি",
